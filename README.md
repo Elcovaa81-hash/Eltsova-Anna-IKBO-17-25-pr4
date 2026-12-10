@@ -43,3 +43,11 @@
     <memory>
       <cell address="2000">10</cell>
     </memory>
+
+## АЛУ
+
+`bswap` переставляет байты 32-битного слова:
+`0x00102030` -> `0x30201000`.
+
+    python -m src.assembler examples/bswap.csv bswap.bin
+    python -m src.interpreter bswap.bin bswap.xml 1000-1002

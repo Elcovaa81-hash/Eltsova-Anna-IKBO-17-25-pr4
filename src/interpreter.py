@@ -3,6 +3,7 @@
 import argparse
 import sys
 
+from src.alu import bswap
 from src.encoder import decode
 from src.isa import COMMAND_SIZE, OPCODES
 from src.memory import Memory
@@ -24,10 +25,16 @@ def execute_write(memory, command):
     memory.write(command["C"], memory.read(command["B"]))
 
 
+def execute_bswap(memory, command):
+    """Выполнить bswap над ячейкой C, результат в ячейку B."""
+    memory.write(command["B"], bswap(memory.read(command["C"])))
+
+
 HANDLERS = {
     OPCODES["load"]: execute_load,
     OPCODES["read"]: execute_read,
     OPCODES["write"]: execute_write,
+    OPCODES["bswap"]: execute_bswap,
 }
 
 
