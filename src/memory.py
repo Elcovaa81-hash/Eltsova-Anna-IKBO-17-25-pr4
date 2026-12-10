@@ -1,6 +1,6 @@
 """Объединенная память команд и данных."""
 
-import xml.etree.ElementTree as ET
+from xml.etree import ElementTree
 
 MEMORY_SIZE = 1 << 21
 
@@ -31,11 +31,11 @@ class Memory:
         """Сохранить ячейки start..end (включительно) в XML."""
         self.check(start)
         self.check(end)
-        root = ET.Element("memory")
+        root = ElementTree.Element("memory")
         root.text = "\n  "
         for address in range(start, end + 1):
-            cell = ET.SubElement(root, "cell", address=str(address))
+            cell = ElementTree.SubElement(root, "cell", address=str(address))
             cell.text = str(self.cells[address])
             cell.tail = "\n  " if address < end else "\n"
-        tree = ET.ElementTree(root)
+        tree = ElementTree.ElementTree(root)
         tree.write(path, encoding="utf-8", xml_declaration=True)
