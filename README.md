@@ -51,3 +51,20 @@
 
     python -m src.assembler examples/bswap.csv bswap.bin
     python -m src.interpreter bswap.bin bswap.xml 1000-1002
+
+## Тестовая задача
+
+Поэлементный `bswap` над вектором длины 7, результат в новый вектор.
+
+| Пример | Исходный вектор | Результат |
+|---|---|---|
+| `vector_small.csv` | 1000-1006 | 2000-2006 |
+| `vector_hex.csv` | 1100-1106 | 2100-2106 |
+| `vector_mixed.csv` | 1200-1206 | 2200-2206 |
+
+## Сборка и запуск
+
+Сборка не требуется. Тесты и все примеры (результаты в `build/`):
+
+    ./run.sh      # Linux, macOS
+    run.bat       # Windows
