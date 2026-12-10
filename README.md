@@ -19,3 +19,10 @@
 ## Тесты
 
     python -m unittest -v
+
+## Ассемблер
+
+    python -m src.assembler examples/spec.csv spec.bin --test
+
+Аргументы: исходный файл, файл-результат, `--test` (вывод полей и байтов).
+Команда занимает 9 байт, порядок байтов little-endian.
